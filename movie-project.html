@@ -1,0 +1,144 @@
+<!--
+作者：王烨
+建立时间：2026-11-23
+使用模型：DeepSeek-V4.1-Flash
+功能名称：AI 电影购票系统 · 功能截图
+功能简介：展示「电影在线购票系统」项目中 AI 聊天、在线客服、知识库问答、图像识别、语音识别 5 个功能的运行截图，
+          图片存放于 images/movie/ 目录，点击任意截图可在新标签页查看原图。
+命名规则：所有 CSS 类名、id、JS 变量均以 wy 开头。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 电影购票系统 · 功能截图</title>
+<style>
+  :root{
+    --wy_ink:#1f1b16;
+    --wy_muted:#7b7267;
+    --wy_gold:#b78b3d;
+    --wy_gold_soft:#d9b578;
+    --wy_paper:#f6f1e7;
+    --wy_card:#fffdf8;
+    --wy_line:#e4dbc9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--wy_ink);
+    background:var(--wy_paper);
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, rgba(183,139,61,.16), transparent 65%),
+      radial-gradient(700px 380px at 92% 6%, rgba(217,181,120,.14), transparent 68%);
+    padding:44px 22px 64px;
+    line-height:1.75;
+  }
+  .wy_head{max-width:940px;margin:0 auto 30px;text-align:center}
+  .wy_tag{
+    display:inline-block;padding:3px 12px;border:1px solid var(--wy_line);border-radius:999px;
+    font-size:12px;letter-spacing:2px;color:var(--wy_gold);background:rgba(255,255,255,.6);
+  }
+  .wy_title{
+    font-family:"Songti SC","SimSun",serif;font-size:32px;font-weight:600;
+    letter-spacing:5px;margin:12px 0 6px;
+  }
+  .wy_sub{font-size:13px;color:var(--wy_muted);letter-spacing:1px}
+  .wy_rule{
+    width:74px;height:2px;margin:16px auto 0;
+    background:linear-gradient(90deg,transparent,var(--wy_gold),transparent);
+  }
+  .wy_back{
+    display:inline-block;margin-top:16px;font-size:13px;color:var(--wy_gold);
+    text-decoration:none;border-bottom:1px dashed var(--wy_gold_soft);padding-bottom:1px;
+  }
+  .wy_back:hover{color:#8d6a2c}
+
+  .wy_list{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+  .wy_shot{
+    background:var(--wy_card);border:1px solid var(--wy_line);border-radius:14px;
+    overflow:hidden;box-shadow:0 2px 14px rgba(120,100,70,.06);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .wy_shot:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(120,100,70,.12)}
+  .wy_shot_head{display:flex;align-items:baseline;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--wy_line)}
+  .wy_num{
+    font-family:"Songti SC","SimSun",serif;font-size:14px;color:var(--wy_gold);
+    border:1px solid var(--wy_gold_soft);border-radius:6px;padding:1px 8px;flex:none;
+  }
+  .wy_shot_name{font-family:"Songti SC","SimSun",serif;font-size:18px;letter-spacing:2px}
+  .wy_shot_desc{font-size:13px;color:var(--wy_muted);padding:10px 20px 0}
+  .wy_shot a{display:block;padding:14px 20px 20px}
+  .wy_shot img{
+    display:block;width:100%;height:auto;border-radius:8px;
+    border:1px solid var(--wy_line);background:#12101a;
+  }
+  .wy_foot{
+    max-width:940px;margin:34px auto 0;padding-top:18px;border-top:1px solid var(--wy_line);
+    text-align:center;font-size:12px;color:var(--wy_muted);letter-spacing:1px;line-height:2;
+  }
+  @media (max-width:520px){
+    body{padding:30px 14px 46px}
+    .wy_title{font-size:24px;letter-spacing:3px}
+    .wy_shot_head{padding:14px 16px 10px}
+    .wy_shot_desc{padding:8px 16px 0}
+    .wy_shot a{padding:12px 16px 16px}
+  }
+</style>
+</head>
+<body>
+  <header class="wy_head">
+    <span class="wy_tag">项目截图</span>
+    <h1 class="wy_title">AI 电影购票系统</h1>
+    <p class="wy_sub">电影在线购票 · 五项 AI 功能运行截图 · 王烨 24001010613</p>
+    <div class="wy_rule"></div>
+    <a class="wy_back" href="index.html">← 返回课堂实践导航</a>
+  </header>
+
+  <main class="wy_list">
+    <article class="wy_shot">
+      <div class="wy_shot_head"><span class="wy_num">01</span><span class="wy_shot_name">AI 聊天 · 电影推荐</span></div>
+      <p class="wy_shot_desc">用户提出「周末想找一部科幻电影」的需求，AI 结合关键词给出推荐片单、推荐理由与可直接点击的追问标签。</p>
+      <a href="images/movie/ai-chat.png" target="_blank" rel="noopener">
+        <img src="images/movie/ai-chat.png" alt="AI 聊天界面：电影推荐对话">
+      </a>
+    </article>
+
+    <article class="wy_shot">
+      <div class="wy_shot_head"><span class="wy_num">02</span><span class="wy_shot_name">在线客服 · 退改签问答</span></div>
+      <p class="wy_shot_desc">客服「星光小光」按购票规则回答改签问题，给出 App 内操作路径，并提供常见问题快捷标签。</p>
+      <a href="images/movie/service.png" target="_blank" rel="noopener">
+        <img src="images/movie/service.png" alt="在线客服界面：改签规则问答">
+      </a>
+    </article>
+
+    <article class="wy_shot">
+      <div class="wy_shot_head"><span class="wy_num">03</span><span class="wy_shot_name">LLM 实践 · 知识库问答</span></div>
+      <p class="wy_shot_desc">上传「退票规则.txt」「改签说明.md」后提问「退票需要」，系统检索知识库并分条列出时间、票型、订单状态等限制。</p>
+      <a href="images/movie/kb-qa.png" target="_blank" rel="noopener">
+        <img src="images/movie/kb-qa.png" alt="LLM 实践界面：知识库检索问答">
+      </a>
+    </article>
+
+    <article class="wy_shot">
+      <div class="wy_shot_head"><span class="wy_num">04</span><span class="wy_shot_name">图像识别 · 上传识图</span></div>
+      <p class="wy_shot_desc">上传一张 App 界面截图，视觉大模型识别出车型状态、续航与空调控制等界面元素，并输出结构化描述。</p>
+      <a href="images/movie/image-recog.png" target="_blank" rel="noopener">
+        <img src="images/movie/image-recog.png" alt="图像识别界面：上传图片并输出描述">
+      </a>
+    </article>
+
+    <article class="wy_shot">
+      <div class="wy_shot_head"><span class="wy_num">05</span><span class="wy_shot_name">语音识别 · 录音转文字</span></div>
+      <p class="wy_shot_desc">点击「开始录音」说一句话，停止后自动转成 WAV 并调用语音识别接口，把语音内容转写为文字显示。</p>
+      <a href="images/movie/voice-recog.png" target="_blank" rel="noopener">
+        <img src="images/movie/voice-recog.png" alt="语音识别界面：录音并转写文字">
+      </a>
+    </article>
+  </main>
+
+  <footer class="wy_foot">
+    <p>共 5 张功能截图 · 点击图片可查看原图 · 截图均来自 localhost:8613 本地运行环境</p>
+  </footer>
+</body>
+</html>
