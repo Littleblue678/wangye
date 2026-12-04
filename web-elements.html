@@ -1,0 +1,299 @@
+<!--
+作者：王烨
+建立时间：2026-12-04
+使用模型：DeepSeek-V4.1-Flash
+功能名称：网页元素设计（实验一）
+功能简介：从三级项目中选取四个典型网页元素——上图下文、左图右文、一左一右、图文列表，
+          使用 HTML + CSS（flex / grid）完成静态视觉还原，不含交互与动画；页面附预习任务五问答案。
+命名规则：所有 CSS 类名、id、JS 变量均以 wy 开头。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页元素设计 · 上图下文 / 左图右文 / 一左一右 / 列表</title>
+<style>
+  :root{
+    --wy_ink:#1f1b16;
+    --wy_muted:#7b7267;
+    --wy_gold:#b78b3d;
+    --wy_gold_soft:#d9b578;
+    --wy_paper:#f6f1e7;
+    --wy_card:#fffdf8;
+    --wy_line:#e4dbc9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--wy_ink);background:var(--wy_paper);line-height:1.8;
+    background-image:
+      radial-gradient(900px 420px at 10% -6%, rgba(183,139,61,.14), transparent 65%),
+      radial-gradient(700px 360px at 94% 4%, rgba(217,181,120,.12), transparent 68%);
+    padding:44px 22px 70px;
+  }
+  .wy_head{max-width:1040px;margin:0 auto 34px;text-align:center}
+  .wy_tag{display:inline-block;padding:3px 12px;border:1px solid var(--wy_line);border-radius:999px;
+    font-size:12px;letter-spacing:2px;color:var(--wy_gold);background:rgba(255,255,255,.6)}
+  .wy_title{font-family:"Songti SC","SimSun",serif;font-size:32px;font-weight:600;letter-spacing:5px;margin:12px 0 6px}
+  .wy_sub{font-size:13px;color:var(--wy_muted);letter-spacing:1px}
+  .wy_rule{width:74px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--wy_gold),transparent)}
+  .wy_back{display:inline-block;margin-top:14px;font-size:13px;color:var(--wy_gold);
+    text-decoration:none;border-bottom:1px dashed var(--wy_gold_soft)}
+
+  .wy_sec{max-width:1040px;margin:0 auto 30px;background:var(--wy_card);
+    border:1px solid var(--wy_line);border-radius:16px;padding:24px;
+    box-shadow:0 2px 14px rgba(120,100,70,.05)}
+  .wy_sec_head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--wy_line)}
+  .wy_sec_num{font-family:"Songti SC","SimSun",serif;font-size:13px;color:var(--wy_gold);
+    border:1px solid var(--wy_gold_soft);border-radius:6px;padding:1px 8px}
+  .wy_sec_name{font-family:"Songti SC","SimSun",serif;font-size:20px;letter-spacing:2px}
+  .wy_sec_note{font-size:12px;color:var(--wy_muted);margin-left:auto}
+
+  /* 元素一：上图下文 */
+  .wy_up_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .wy_up_card{background:#fff;border:1px solid var(--wy_line);border-radius:12px;overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease}
+  .wy_up_card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(120,100,70,.12)}
+  .wy_up_pic{width:100%;height:150px;object-fit:cover;display:block;background:#eee6d6}
+  .wy_up_body{padding:14px 16px 18px}
+  .wy_up_title{font-family:"Songti SC","SimSun",serif;font-size:17px;letter-spacing:1px;margin-bottom:6px}
+  .wy_up_text{font-size:13px;color:var(--wy_muted);line-height:1.75}
+
+  /* 元素二：左图右文 */
+  .wy_side_list{display:flex;flex-direction:column;gap:16px}
+  .wy_side_item{display:flex;gap:16px;align-items:stretch;background:#fff;
+    border:1px solid var(--wy_line);border-radius:12px;overflow:hidden}
+  .wy_side_pic{flex:0 0 34%;max-width:280px}
+  .wy_side_pic img{width:100%;height:100%;min-height:130px;object-fit:cover;display:block;background:#eee6d6}
+  .wy_side_body{flex:1;min-width:0;padding:16px 18px}
+  .wy_side_title{font-family:"Songti SC","SimSun",serif;font-size:18px;letter-spacing:1px;margin-bottom:8px}
+  .wy_side_text{font-size:13.5px;color:var(--wy_muted)}
+  .wy_meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#a2957f}
+  .wy_price{color:#a5402f;font-weight:600;font-size:16px}
+
+  /* 元素三：一左一右 */
+  .wy_alt_rows{display:flex;flex-direction:column;gap:20px}
+  .wy_alt_row{display:flex;gap:22px;align-items:center}
+  .wy_alt_row:nth-child(even){flex-direction:row-reverse}
+  .wy_alt_media{flex:0 0 46%}
+  .wy_alt_media img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:block;background:#eee6d6}
+  .wy_alt_text{flex:1;min-width:0}
+  .wy_alt_kicker{font-size:12px;letter-spacing:3px;color:var(--wy_gold);margin-bottom:6px}
+  .wy_alt_title{font-family:"Songti SC","SimSun",serif;font-size:23px;letter-spacing:2px;margin-bottom:10px}
+  .wy_alt_desc{font-size:14px;color:var(--wy_muted)}
+  .wy_alt_tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .wy_alt_tags span{font-size:12px;color:#8d7a58;border:1px solid var(--wy_line);
+    border-radius:999px;padding:2px 10px;background:#faf6ec}
+
+  /* 元素四：图文列表 */
+  .wy_news{display:flex;flex-direction:column}
+  .wy_news_item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--wy_line)}
+  .wy_news_item:last-child{border-bottom:none}
+  .wy_news_thumb{flex:0 0 108px;height:72px;border-radius:8px;overflow:hidden;background:#eee6d6}
+  .wy_news_thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .wy_news_body{flex:1;min-width:0}
+  .wy_news_title{font-size:15px;font-weight:600;margin-bottom:4px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wy_news_desc{font-size:12.5px;color:var(--wy_muted);
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .wy_news_meta{font-size:11.5px;color:#a2957f;margin-top:4px}
+
+  /* 预习任务答案 */
+  .wy_qa{display:flex;flex-direction:column;gap:14px}
+  .wy_qa_item{background:#fbf7ee;border-left:3px solid var(--wy_gold_soft);
+    border-radius:0 10px 10px 0;padding:12px 16px}
+  .wy_qa_q{font-size:14px;font-weight:600;margin-bottom:4px}
+  .wy_qa_a{font-size:13px;color:var(--wy_muted)}
+  .wy_qa_a code{font-family:Consolas,monospace;font-size:12px;background:#f0e7d4;
+    border-radius:4px;padding:1px 5px;color:#7d5a22}
+
+  .wy_foot{max-width:1040px;margin:8px auto 0;text-align:center;font-size:12px;
+    color:var(--wy_muted);letter-spacing:1px;line-height:2}
+
+  @media (max-width:820px){
+    .wy_up_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wy_alt_media img{height:180px}
+  }
+  @media (max-width:600px){
+    body{padding:30px 14px 50px}
+    .wy_title{font-size:25px;letter-spacing:3px}
+    .wy_up_grid{grid-template-columns:minmax(0,1fr)}
+    .wy_side_item{flex-direction:column}
+    .wy_side_pic{flex:none;max-width:none}
+    .wy_side_pic img{height:170px;min-height:0}
+    .wy_alt_row,.wy_alt_row:nth-child(even){flex-direction:column;align-items:stretch}
+    .wy_alt_media img{height:170px}
+  }
+</style>
+</head>
+<body>
+  <header class="wy_head">
+    <span class="wy_tag">实验一 · 网页元素设计</span>
+    <h1 class="wy_title">网页元素设计</h1>
+    <p class="wy_sub">上图下文 / 左图右文 / 一左一右 / 图文列表 · 王烨 24001010613</p>
+    <div class="wy_rule"></div>
+    <a class="wy_back" href="index.html">← 返回课堂实践导航</a>
+  </header>
+
+  <!-- 元素一 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">元素 01</span>
+      <span class="wy_sec_name">上图下文</span>
+      <span class="wy_sec_note">grid 三列 · 图片 16:10 裁切 · 悬停上浮</span>
+    </div>
+    <div class="wy_up_grid">
+      <article class="wy_up_card">
+        <img class="wy_up_pic" src="images/dish-mapo.jpg" alt="麻婆豆腐">
+        <div class="wy_up_body">
+          <h3 class="wy_up_title">麻婆豆腐</h3>
+          <p class="wy_up_text">郫县豆瓣炒出红油，配花椒面与蒜苗，麻辣鲜香、豆腐嫩而不碎，是最经典的下饭菜。</p>
+        </div>
+      </article>
+      <article class="wy_up_card">
+        <img class="wy_up_pic" src="images/dish-duck.jpg" alt="北京烤鸭">
+        <div class="wy_up_body">
+          <h3 class="wy_up_title">北京烤鸭</h3>
+          <p class="wy_up_text">果木挂炉烤制，鸭皮枣红酥脆，片鸭后配荷叶饼、甜面酱与葱丝，一卷一口。</p>
+        </div>
+      </article>
+      <article class="wy_up_card">
+        <img class="wy_up_pic" src="images/palace.jpg" alt="中式建筑">
+        <div class="wy_up_body">
+          <h3 class="wy_up_title">殿宇光影</h3>
+          <p class="wy_up_text">飞檐反宇、朱墙金瓦，晨光斜照时最能体现传统建筑的层次与秩序。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 元素二 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">元素 02</span>
+      <span class="wy_sec_name">左图右文</span>
+      <span class="wy_sec_note">flex · 图片定宽 34% · 文字区 min-width:0 防溢出</span>
+    </div>
+    <div class="wy_side_list">
+      <article class="wy_side_item">
+        <div class="wy_side_pic"><img src="images/dish-noodle.jpg" alt="兰州牛肉面"></div>
+        <div class="wy_side_body">
+          <h3 class="wy_side_title">兰州牛肉面 · 一清二白三红四绿</h3>
+          <p class="wy_side_text">牛骨清汤打底，配白萝卜片、红油辣子与翠绿香菜蒜苗，面条现拉现煮，粗细可选。</p>
+          <div class="wy_meta"><span class="wy_price">￥28</span><span>已售 1.2 万</span><span>好评 98%</span></div>
+        </div>
+      </article>
+      <article class="wy_side_item">
+        <div class="wy_side_pic"><img src="images/dish-dims.jpg" alt="广式早茶"></div>
+        <div class="wy_side_body">
+          <h3 class="wy_side_title">广式早茶 · 一盅两件</h3>
+          <p class="wy_side_text">虾饺、干蒸、叉烧包配普洱，蒸笼现开现取，是岭南人早晨的固定仪式。</p>
+          <div class="wy_meta"><span class="wy_price">￥68</span><span>已售 8600</span><span>好评 96%</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 元素三 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">元素 03</span>
+      <span class="wy_sec_name">一左一右</span>
+      <span class="wy_sec_note">flex + row-reverse · 偶数行图文镜像</span>
+    </div>
+    <div class="wy_alt_rows">
+      <article class="wy_alt_row">
+        <div class="wy_alt_media"><img src="images/movie/ai-chat.png" alt="AI 聊天界面"></div>
+        <div class="wy_alt_text">
+          <p class="wy_alt_kicker">FEATURE 01</p>
+          <h3 class="wy_alt_title">对话式选片</h3>
+          <p class="wy_alt_desc">把"周末想看的类型"说给 AI，系统结合题材、口碑与排片给出片单，并附推荐理由与追问入口。</p>
+          <div class="wy_alt_tags"><span>大模型对话</span><span>个性化推荐</span><span>快捷追问</span></div>
+        </div>
+      </article>
+      <article class="wy_alt_row">
+        <div class="wy_alt_media"><img src="images/movie/service.png" alt="在线客服界面"></div>
+        <div class="wy_alt_text">
+          <p class="wy_alt_kicker">FEATURE 02</p>
+          <h3 class="wy_alt_title">购票客服应答</h3>
+          <p class="wy_alt_desc">退票、改签、取票与会员积分等高频问题由客服机器人即时答复，附操作路径与人工入口。</p>
+          <div class="wy_alt_tags"><span>规则问答</span><span>操作引导</span><span>人工兜底</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 元素四 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">元素 04</span>
+      <span class="wy_sec_name">图文列表</span>
+      <span class="wy_sec_note">flex 行 · 标题单行省略 · 摘要 1 行截断</span>
+    </div>
+    <div class="wy_news">
+      <article class="wy_news_item">
+        <div class="wy_news_thumb"><img src="images/movie/kb-qa.png" alt="知识库问答"></div>
+        <div class="wy_news_body">
+          <h3 class="wy_news_title">知识库问答上线：上传文档即可检索退改签规则</h3>
+          <p class="wy_news_desc">支持 txt、md 文档入库，提问后按条款逐条回答，并标注来源文件。</p>
+          <p class="wy_news_meta">产品动态 · 2026-11-20</p>
+        </div>
+      </article>
+      <article class="wy_news_item">
+        <div class="wy_news_thumb"><img src="images/movie/image-recog.png" alt="图像识别"></div>
+        <div class="wy_news_body">
+          <h3 class="wy_news_title">图像识别接入视觉大模型，截图也能结构化描述</h3>
+          <p class="wy_news_desc">上传界面截图即可识别人物、控件与状态信息，用于素材归档与无障碍描述。</p>
+          <p class="wy_news_meta">技术分享 · 2026-11-21</p>
+        </div>
+      </article>
+      <article class="wy_news_item">
+        <div class="wy_news_thumb"><img src="images/movie/voice-recog.png" alt="语音识别"></div>
+        <div class="wy_news_body">
+          <h3 class="wy_news_title">语音转写：说一句话生成工单备注</h3>
+          <p class="wy_news_desc">录音结束后自动转 WAV 并调用识别接口，转写结果直接填入表单。</p>
+          <p class="wy_news_meta">功能更新 · 2026-11-22</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 预习任务 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">预习</span>
+      <span class="wy_sec_name">预习任务五问</span>
+      <span class="wy_sec_note">对应实验指导书「预习任务」第 3 项</span>
+    </div>
+    <div class="wy_qa">
+      <div class="wy_qa_item">
+        <p class="wy_qa_q">1. 写出五个 display 为 block 的元素</p>
+        <p class="wy_qa_a"><code>div</code>、<code>p</code>、<code>h1</code>~<code>h6</code>、<code>ul</code>、<code>li</code>、<code>section</code>、<code>header</code>、<code>footer</code> 等（答满五个即可）。</p>
+      </div>
+      <div class="wy_qa_item">
+        <p class="wy_qa_q">2. 清除浮动（解决高度塌陷）的方法</p>
+        <p class="wy_qa_a">① 父元素加 <code>overflow:hidden</code>；② 父元素用伪元素 <code>::after{content:"";display:block;clear:both}</code>（推荐）；③ 给父元素设 <code>display:flow-root</code>。现代布局直接用 flex / grid 即可避免。</p>
+      </div>
+      <div class="wy_qa_item">
+        <p class="wy_qa_q">3. 绝对定位的父元素必须要设置的 CSS 属性</p>
+        <p class="wy_qa_a"><code>position: relative</code>（也可以是 absolute / fixed / sticky），即父元素必须是已定位元素，子元素的 <code>position:absolute</code> 才会以它为参照。</p>
+      </div>
+      <div class="wy_qa_item">
+        <p class="wy_qa_q">4. flex 容器如何让 flex 项目多行显示</p>
+        <p class="wy_qa_a">给容器设置 <code>flex-wrap: wrap</code>（或 <code>wrap-reverse</code>）。</p>
+      </div>
+      <div class="wy_qa_item">
+        <p class="wy_qa_q">5. 单行文字溢出显示省略号要设置哪三个 CSS 属性</p>
+        <p class="wy_qa_a"><code>overflow: hidden</code> + <code>white-space: nowrap</code> + <code>text-overflow: ellipsis</code>（且元素需要有确定宽度）。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wy_foot">
+    <p>四个典型网页元素 · 全部使用 flex / grid 布局 · 无交互与动画（仅悬停视觉反馈）</p>
+    <p>王烨 · 24001010613 · 高级网页设计 I</p>
+  </footer>
+</body>
+</html>

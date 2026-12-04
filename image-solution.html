@@ -1,0 +1,305 @@
+<!--
+作者：王烨
+建立时间：2026-12-04
+使用模型：DeepSeek-V4.1-Flash
+功能名称：图像解决方案（实验二）
+功能简介：使用两种图像技术实现三级项目的下导航——演示一用 Font Awesome 字体图标（webfont），
+          演示二用内联 SVG symbol，均为自适应宽度、固定底部；并演示改变图标字号与颜色的写法。
+命名规则：所有 CSS 类名、id、JS 变量均以 wy 开头。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图像解决方案 · 字体图标与 SVG 下导航</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<style>
+  :root{
+    --wy_ink:#1f1b16;
+    --wy_muted:#7b7267;
+    --wy_gold:#b78b3d;
+    --wy_gold_soft:#d9b578;
+    --wy_paper:#f6f1e7;
+    --wy_card:#fffdf8;
+    --wy_line:#e4dbc9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--wy_ink);background:var(--wy_paper);line-height:1.8;
+    background-image:
+      radial-gradient(900px 420px at 8% -6%, rgba(183,139,61,.14), transparent 65%),
+      radial-gradient(700px 360px at 95% 5%, rgba(217,181,120,.12), transparent 68%);
+    padding:44px 22px 70px;
+  }
+  .wy_head{max-width:1000px;margin:0 auto 32px;text-align:center}
+  .wy_tag{display:inline-block;padding:3px 12px;border:1px solid var(--wy_line);border-radius:999px;
+    font-size:12px;letter-spacing:2px;color:var(--wy_gold);background:rgba(255,255,255,.6)}
+  .wy_title{font-family:"Songti SC","SimSun",serif;font-size:32px;font-weight:600;letter-spacing:5px;margin:12px 0 6px}
+  .wy_sub{font-size:13px;color:var(--wy_muted);letter-spacing:1px}
+  .wy_rule{width:74px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--wy_gold),transparent)}
+  .wy_back{display:inline-block;margin-top:14px;font-size:13px;color:var(--wy_gold);
+    text-decoration:none;border-bottom:1px dashed var(--wy_gold_soft)}
+
+  .wy_sec{max-width:1000px;margin:0 auto 30px;background:var(--wy_card);
+    border:1px solid var(--wy_line);border-radius:16px;padding:24px;
+    box-shadow:0 2px 14px rgba(120,100,70,.05)}
+  .wy_sec_head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--wy_line)}
+  .wy_sec_num{font-family:"Songti SC","SimSun",serif;font-size:13px;color:var(--wy_gold);
+    border:1px solid var(--wy_gold_soft);border-radius:6px;padding:1px 8px}
+  .wy_sec_name{font-family:"Songti SC","SimSun",serif;font-size:20px;letter-spacing:2px}
+  .wy_sec_note{font-size:12px;color:var(--wy_muted);margin-left:auto}
+  .wy_desc{font-size:13.5px;color:var(--wy_muted);margin-bottom:16px}
+
+  /* 手机框：模拟移动端视口 */
+  .wy_phone{
+    position:relative;width:100%;max-width:390px;margin:0 auto;
+    border:1px solid var(--wy_line);border-radius:22px;background:#fbf7ee;
+    padding:18px 16px 78px;min-height:430px;overflow:hidden;
+    box-shadow:inset 0 0 0 6px #fff;
+  }
+  .wy_phone_top{display:flex;align-items:center;justify-content:space-between;
+    font-size:12px;color:#a2957f;margin-bottom:14px}
+  .wy_phone_hero{background:#fff;border:1px solid var(--wy_line);border-radius:12px;
+    padding:14px 16px;margin-bottom:12px}
+  .wy_phone_hero h3{font-family:"Songti SC","SimSun",serif;font-size:18px;letter-spacing:1px;margin-bottom:4px}
+  .wy_phone_hero p{font-size:12.5px;color:var(--wy_muted)}
+  .wy_phone_card{display:flex;gap:12px;background:#fff;border:1px solid var(--wy_line);
+    border-radius:12px;padding:10px;margin-bottom:10px}
+  .wy_phone_card img{width:84px;height:64px;object-fit:cover;border-radius:8px;background:#eee6d6}
+  .wy_phone_card div{min-width:0}
+  .wy_phone_card h4{font-size:13.5px;margin-bottom:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wy_phone_card p{font-size:12px;color:var(--wy_muted);
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* 下导航：两种技术共用布局 */
+  .wy_nav{
+    position:absolute;left:0;right:0;bottom:0;
+    display:flex;align-items:stretch;
+    background:rgba(255,253,248,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--wy_line);
+  }
+  .wy_nav_item{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;
+    padding:9px 2px 11px;color:#9a8f7c;text-decoration:none;
+    font-size:11px;letter-spacing:.5px;transition:color .2s ease;
+  }
+  .wy_nav_item:hover{color:#7d5a22}
+  .wy_nav_item.wy_on{color:var(--wy_gold)}
+  .wy_nav_icon{font-size:19px;line-height:1;display:block}
+  .wy_nav_item.wy_on .wy_nav_icon{transform:translateY(-1px)}
+
+  /* 演示三：字号与颜色对比 */
+  .wy_size_box{display:flex;flex-wrap:wrap;gap:18px;align-items:center;
+    background:#fbf7ee;border:1px dashed var(--wy_line);border-radius:12px;padding:18px}
+  .wy_size_cell{text-align:center;min-width:96px}
+  .wy_size_cell i{display:block;margin-bottom:6px}
+  .wy_size_cell span{font-size:11px;color:var(--wy_muted)}
+  .wy_s1{font-size:18px;color:#9a8f7c}
+  .wy_s2{font-size:28px;color:var(--wy_gold)}
+  .wy_s3{font-size:40px;color:#a5402f}
+  .wy_s4{font-size:56px;color:#3f6b57}
+
+  .wy_tip{font-size:12.5px;color:var(--wy_muted);margin-top:14px;
+    background:#fbf7ee;border-left:3px solid var(--wy_gold_soft);padding:10px 14px;border-radius:0 8px 8px 0}
+  .wy_tip code{font-family:Consolas,monospace;font-size:12px;background:#f0e7d4;
+    border-radius:4px;padding:1px 5px;color:#7d5a22}
+
+  .wy_code{background:#1e1b24;color:#e8e2f2;border-radius:10px;padding:14px 16px;
+    font-family:Consolas,monospace;font-size:12px;line-height:1.9;overflow:auto}
+  .wy_code .wy_c_tag{color:#f2a6c0}
+  .wy_code .wy_c_attr{color:#e3c07f}
+  .wy_code .wy_c_comment{color:#8d86a0}
+
+  .wy_foot{max-width:1000px;margin:8px auto 0;text-align:center;font-size:12px;
+    color:var(--wy_muted);letter-spacing:1px;line-height:2}
+
+  @media (max-width:600px){
+    body{padding:30px 14px 50px}
+    .wy_title{font-size:25px;letter-spacing:3px}
+    .wy_sec{padding:18px 16px}
+    .wy_nav_item{font-size:10.5px}
+    .wy_nav_icon{font-size:17px}
+  }
+</style>
+</head>
+<body>
+  <!-- SVG sprite：第二套下导航使用的图标 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wy_svg_home" viewBox="0 0 24 24">
+      <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="wy_svg_grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="13" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="4" y="13" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="13" y="13" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="wy_svg_play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M10.2 8.8 15.6 12l-5.4 3.2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="wy_svg_cart" viewBox="0 0 24 24">
+      <path d="M3.5 5h2l2 9h9.5l2-6.5H6.2" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9" cy="18.2" r="1.5" fill="currentColor"/>
+      <circle cx="16" cy="18.2" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="wy_svg_user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M5 20c.6-3.4 3.4-5.4 7-5.4s6.4 2 7 5.4" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="wy_head">
+    <span class="wy_tag">实验二 · 图像解决方案</span>
+    <h1 class="wy_title">字体图标 与 SVG 下导航</h1>
+    <p class="wy_sub">同一套下导航，两种图像技术实现 · 自适应宽度 · 固定底部 · 王烨 24001010613</p>
+    <div class="wy_rule"></div>
+    <a class="wy_back" href="index.html">← 返回课堂实践导航</a>
+  </header>
+
+  <!-- 演示一：字体图标 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">演示 01</span>
+      <span class="wy_sec_name">字体图标下导航</span>
+      <span class="wy_sec_note">Font Awesome 6 webfont · flex 等分 · 图标即文字</span>
+    </div>
+    <p class="wy_desc">图标通过 <code>@font-face</code> 加载，本质是字体字形，可以直接用 <code>font-size</code> 放大、用 <code>color</code> 换色，不需要准备多套图片。</p>
+
+    <div class="wy_phone">
+      <div class="wy_phone_top"><span>9:41</span><span>光影影院</span><span>100%</span></div>
+      <div class="wy_phone_hero">
+        <h3>今日推荐</h3>
+        <p>字体图标方案：5 个导航项用 flex 等分容器宽度，图标随字号缩放，屏幕再窄也不会溢出。</p>
+      </div>
+      <div class="wy_phone_card">
+        <img src="images/movie/ai-chat.png" alt="AI 选片">
+        <div>
+          <h4>AI 对话选片</h4>
+          <p>说一句想看什么，直接给出片单</p>
+        </div>
+      </div>
+      <div class="wy_phone_card">
+        <img src="images/movie/service.png" alt="在线客服">
+        <div>
+          <h4>购票客服</h4>
+          <p>退改签、取票、积分一站解答</p>
+        </div>
+      </div>
+
+      <nav class="wy_nav" aria-label="字体图标下导航">
+        <a class="wy_nav_item wy_on" href="javascript:void(0)"><i class="fa-solid fa-house wy_nav_icon" aria-hidden="true"></i><span>首页</span></a>
+        <a class="wy_nav_item" href="javascript:void(0)"><i class="fa-solid fa-film wy_nav_icon" aria-hidden="true"></i><span>影库</span></a>
+        <a class="wy_nav_item" href="javascript:void(0)"><i class="fa-solid fa-ticket wy_nav_icon" aria-hidden="true"></i><span>购票</span></a>
+        <a class="wy_nav_item" href="javascript:void(0)"><i class="fa-solid fa-star wy_nav_icon" aria-hidden="true"></i><span>收藏</span></a>
+        <a class="wy_nav_item" href="javascript:void(0)"><i class="fa-solid fa-user wy_nav_icon" aria-hidden="true"></i><span>我的</span></a>
+      </nav>
+    </div>
+
+    <div class="wy_tip">关键写法：容器 <code>display:flex</code>，每一项 <code>flex:1 1 0; min-width:0</code> 保证等分且不被文字撑破；图标 <code>font-size</code> 控制大小，<code>color</code> 控制颜色，选中态加 <code>.wy_on</code> 换色。</div>
+  </section>
+
+  <!-- 演示二：SVG -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">演示 02</span>
+      <span class="wy_sec_name">SVG 下导航</span>
+      <span class="wy_sec_note">内联 symbol + use · currentColor · 矢量任意缩放</span>
+    </div>
+    <p class="wy_desc">SVG 用路径描述图形，任意倍率下都清晰；图标填 <code>currentColor</code>，颜色直接继承文字色，与字体图标用法保持一致。</p>
+
+    <div class="wy_phone">
+      <div class="wy_phone_top"><span>9:41</span><span>光影影院</span><span>100%</span></div>
+      <div class="wy_phone_hero">
+        <h3>今日推荐</h3>
+        <p>SVG 方案：图标用 <code>&lt;use href="#id"&gt;</code> 复用 sprite，改宽度高度即可缩放，不糊边。</p>
+      </div>
+      <div class="wy_phone_card">
+        <img src="images/movie/kb-qa.png" alt="知识库问答">
+        <div>
+          <h4>知识库问答</h4>
+          <p>上传规则文档，按条款作答</p>
+        </div>
+      </div>
+      <div class="wy_phone_card">
+        <img src="images/movie/image-recog.png" alt="图像识别">
+        <div>
+          <h4>截图识图</h4>
+          <p>上传截图自动生成描述</p>
+        </div>
+      </div>
+
+      <nav class="wy_nav" aria-label="SVG 下导航">
+        <a class="wy_nav_item wy_on" href="javascript:void(0)">
+          <svg class="wy_nav_icon" width="20" height="20" aria-hidden="true"><use href="#wy_svg_home"></use></svg><span>首页</span>
+        </a>
+        <a class="wy_nav_item" href="javascript:void(0)">
+          <svg class="wy_nav_icon" width="20" height="20" aria-hidden="true"><use href="#wy_svg_grid"></use></svg><span>影库</span>
+        </a>
+        <a class="wy_nav_item" href="javascript:void(0)">
+          <svg class="wy_nav_icon" width="20" height="20" aria-hidden="true"><use href="#wy_svg_play"></use></svg><span>购票</span>
+        </a>
+        <a class="wy_nav_item" href="javascript:void(0)">
+          <svg class="wy_nav_icon" width="20" height="20" aria-hidden="true"><use href="#wy_svg_cart"></use></svg><span>收藏</span>
+        </a>
+        <a class="wy_nav_item" href="javascript:void(0)">
+          <svg class="wy_nav_icon" width="20" height="20" aria-hidden="true"><use href="#wy_svg_user"></use></svg><span>我的</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="wy_tip">关键写法：<code>&lt;symbol&gt;</code> 定义一次，<code>&lt;use href="#wy_svg_home"&gt;</code> 多处复用；路径用 <code>stroke="currentColor"</code>，父级 <code>color</code> 一变图标跟着变。</div>
+  </section>
+
+  <!-- 演示三：字号与颜色 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">演示 03</span>
+      <span class="wy_sec_name">改变图标字号与颜色</span>
+      <span class="wy_sec_note">font-size / color · SVG 则用 width·height 与 color</span>
+    </div>
+    <div class="wy_size_box">
+      <div class="wy_size_cell"><i class="fa-solid fa-ticket wy_s1" aria-hidden="true"></i><span>18px · 灰</span></div>
+      <div class="wy_size_cell"><i class="fa-solid fa-ticket wy_s2" aria-hidden="true"></i><span>28px · 金</span></div>
+      <div class="wy_size_cell"><i class="fa-solid fa-ticket wy_s3" aria-hidden="true"></i><span>40px · 红</span></div>
+      <div class="wy_size_cell"><i class="fa-solid fa-ticket wy_s4" aria-hidden="true"></i><span>56px · 绿</span></div>
+    </div>
+    <div class="wy_code" aria-label="字体图标与 SVG 的写法示例">
+<span class="wy_c_comment">&lt;!-- 字体图标：字号、颜色直接作用于 &lt;i&gt; --&gt;</span>
+<span class="wy_c_tag">&lt;i</span> <span class="wy_c_attr">class</span>="fa-solid fa-ticket" <span class="wy_c_attr">style</span>="font-size:28px;color:#b78b3d"<span class="wy_c_tag">&gt;&lt;/i&gt;</span>
+
+<span class="wy_c_comment">&lt;!-- SVG：尺寸用 width/height，颜色用 color 继承 currentColor --&gt;</span>
+<span class="wy_c_tag">&lt;svg</span> <span class="wy_c_attr">width</span>="28" <span class="wy_c_attr">height</span>="28" <span class="wy_c_attr">style</span>="color:#b78b3d"<span class="wy_c_tag">&gt;</span>
+  <span class="wy_c_tag">&lt;use</span> <span class="wy_c_attr">href</span>="#wy_svg_ticket"<span class="wy_c_tag">&gt;&lt;/use&gt;</span>
+<span class="wy_c_tag">&lt;/svg&gt;</span>
+    </div>
+  </section>
+
+  <!-- 说明 -->
+  <section class="wy_sec">
+    <div class="wy_sec_head">
+      <span class="wy_sec_num">说明</span>
+      <span class="wy_sec_name">自适应与兼容性</span>
+    </div>
+    <div class="wy_qa_like" style="font-size:13.5px;color:var(--wy_muted);line-height:2">
+      <p>· <strong>自适应宽度</strong>：导航容器 <code>display:flex</code>，5 项各 <code>flex:1 1 0</code>，总宽永远等于父容器宽度，不写死像素，320px～1440px 都不横向溢出。</p>
+      <p>· <strong>固定效果</strong>：真实页面中使用 <code>position:fixed; left:0; right:0; bottom:0</code>；本页为并排演示，改为相对手机框 <code>position:absolute</code> 固定在框底，视觉与 fixed 一致。</p>
+      <p>· <strong>兼容性</strong>：字体图标依赖 webfont，主流浏览器均支持；SVG 的 <code>&lt;use href&gt;</code> 在 Chrome / Edge / Firefox / Safari 现代版本均可用（老版 Safari 需写成 <code>xlink:href</code>）。</p>
+      <p>· <strong>两种方案取舍</strong>：字体图标写法简单、可当文字排版，但只能单色；SVG 可多色、可动画、任意缩放不糊，体积略大。二级导航用字体图标、需要多色徽标时用 SVG。</p>
+    </div>
+  </section>
+
+  <footer class="wy_foot">
+    <p>两套下导航 · 字体图标（Font Awesome webfont）+ 内联 SVG symbol · 均为 flex 等分自适应</p>
+    <p>王烨 · 24001010613 · 高级网页设计 I</p>
+  </footer>
+</body>
+</html>
